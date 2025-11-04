@@ -197,17 +197,5 @@ Data used is verified and publicly accessible under institutional or open medica
 
 
 
----
 
-✅ **Next Steps for You:**
-1. Save this as `README.md` in your root folder.  
-2. Add your safe `.env.example` and `.gitignore` files.  
-3. Run:
-
-   git add .
-   git commit -m "Final README and configuration files added"
-   git push origin main --force
-
-
-4. Visit your GitHub repo — it’ll look professional and ready for submission.
 
