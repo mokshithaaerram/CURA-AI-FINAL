@@ -1,70 +1,213 @@
-# Getting Started with Create React App
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+# CURA AI – Intelligent Medical Chatbot
 
-## Available Scripts
+CURA AI is a Retrieval-Augmented Generation (RAG)-based medical chatbot designed to provide accurate, verified, and user-friendly medical information for both patients and doctors.  
+It integrates FAISS retrieval, Mistral 7B language generation, and verified medical datasets (MIRIAD + Indian datasets) to ensure factual, grounded, and context-specific responses.
 
-In the project directory, you can run:
+---
 
-### `npm start`
+## Project Overview
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+### Objective
+To build a highly accurate medical chatbot that provides verified, reliable information to both patients and doctors using a Retrieval-Augmented Generation (RAG) model.  
+The system ensures that answers are generated only from expert-verified datasets.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+---
 
-### `npm test`
+## Project Workflow
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### 1. Data Curation and Quality Control
+- **Sources:** Medical research papers, government-approved datasets, and Indian medical institutions (e.g., AIIMS).  
+- **Processing:** Text is converted into Question–Answer pairs.  
+- **Quality Control:**  
+  - Automated filtering removes low-quality or nonsensical Q&As.  
+  - Expert verification by doctors ensures medical accuracy.  
+- **Final Output:** Verified dataset of 3100 Indian Q&As combined with the MIRIAD dataset.
 
-### `npm run build`
+---
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### 2. RAG Model (Core Engine)
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+#### Retrieval Step (FAISS)
+- Query Embedding:  E<sub>q</sub> ∈ R<sup>d</sup>  
+- Document Embedding:  E<sub>i</sub> ∈ R<sup>d</sup>  
+- Cosine Similarity:  
+  sim(E<sub>q</sub>, E<sub>i</sub>) = (E<sub>q</sub> · E<sub>i</sub>) / (‖E<sub>q</sub>‖ × ‖E<sub>i</sub>‖)  
+- Top-K Context Selection:  
+  C<sub>k</sub> = argmax<sub>k</sub>[sim(E<sub>q</sub>, E<sub>i</sub>)]  
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+#### Generation Step (Mistral 7B)
+R = f(E<sub>q</sub>, C<sub>k</sub>)  
+where f = Transformer (Mistral 7B)
 
-### `npm run eject`
+---
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## System Architecture
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### Frontend
+- Built using **React.js**
+- Features two modes:
+  - **Doctor Mode:** Uses technical medical terminology.
+  - **Patient Mode:** Simplified explanations for general users.
+- Includes **CURA Atlas Visualization** (implemented using JavaScript Gaussian distribution for non-overlapping data visualization).
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### Backend
+- Developed using **Node.js / Express** with **Flask API integration** for model handling.
+- Implements **JWT Authentication** for secure user access.
+- Integrates **RAG Engine** (FAISS retrieval + Mistral 7B generation).
+- Stores user data, chat history, and tokens in **MongoDB**.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+---
 
-## Learn More
+## Technology Stack
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+| Layer | Technology |
+|-------|-------------|
+| Frontend | React.js |
+| Backend | Node.js / Flask |
+| Model | Mistral 7B |
+| Retrieval | FAISS |
+| Database | MongoDB |
+| Visualization | JavaScript + Gaussian Distribution |
+| Authentication | JWT Tokens |
+| Dataset | MIRIAD + Indian Verified Q&A Dataset |
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+---
 
-### Code Splitting
+## Mathematical Foundation
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+| Component | Core Concept | Formula |
+|------------|---------------|----------|
+| FAISS | Cosine Similarity | sim(E<sub>q</sub>, E<sub>i</sub>) = (E<sub>q</sub> · E<sub>i</sub>) / (‖E<sub>q</sub>‖ × ‖E<sub>i</sub>‖) |
+| RAG | Joint Probability | P(y|x) = Σ<sub>z</sub> P(y|x,z) × P(z|x) |
+| Mistral 7B | Transformer Generation | R = f(E<sub>q</sub>, C<sub>k</sub>) |
+| JWT | Cryptographic Hashing | HMAC-SHA256(Signature) |
 
-### Analyzing the Bundle Size
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## Key Features
 
-### Making a Progressive Web App
+- Verified dataset combining global (MIRIAD) and Indian medical data.  
+- Separate answer modes for patients and doctors.  
+- RAG architecture ensures grounded, factual responses.  
+- Secure authentication using JWT tokens.  
+- Interactive visualization of medical insights using Gaussian clustering.  
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+---
 
-### Advanced Configuration
+## How to Run the Project
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+### Prerequisites
+- Node.js (v16 or above)
+- npm or yarn
+- MongoDB Atlas connection string
+- Python 3 (for Flask backend, if used)
+- FAISS and Mistral 7B model (connected via backend API)
 
-### Deployment
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+### Backend Setup
+1. Navigate to the backend folder:
+   cd backend
 
-### `npm run build` fails to minify
+2. Install dependencies:
+   npm install
+   
+3. Create a `.env` file in the backend folder and add:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+
+   MONGO_URI=your_mongodb_connection_string
+   JWT_SECRET=your_secret_key
+   CLIENT_ORIGIN=http://localhost:3000
+
+4. Start the backend server:
+
+ 
+   npm start
+ 
+
+   The backend runs on **[http://localhost:5000](http://localhost:5000)**
+
+
+
+### Frontend Setup
+
+1. Navigate to the frontend folder:
+   cd frontend
+  
+2. Install dependencies:
+   npm install
+  
+3. Start the frontend server:
+   npm start
+
+   The frontend runs on **[http://localhost:3000](http://localhost:3000)**
+
+---
+
+## Requirements
+
+### Node.js Dependencies
+
+Listed in `backend/package.json`
+express
+cors
+dotenv
+mongoose
+jsonwebtoken
+
+### Python/Flask Dependencies
+
+If your backend uses Flask API for model integration, create a `requirements.txt`:
+Flask==2.3.3
+Flask-Cors==3.0.10
+requests==2.31.0
+faiss-cpu==1.7.4
+torch==2.1.0
+transformers==4.33.0
+
+
+---
+
+## Outputs
+
+* Interactive chatbot interface for patients and doctors.
+* Verified, dataset-grounded responses.
+* Visualization of medical knowledge clusters using Gaussian distribution.
+* Secure login and token management for user sessions.
+
+---
+
+## Improvements Over Base Paper (MIRIAD)
+
+| Base Paper (MIRIAD)                 | CURA AI Improvements                                      |
+| ----------------------------------- | --------------------------------------------------------- |
+| Used only American medical datasets | Added Indian medical datasets (3100 verified Q&As)        |
+| No model implementation shown       | Implemented RAG with FAISS + Mistral 7B                   |
+| Only data repository (Atlas)        | Added full chatbot system + frontend                      |
+| No user interface                   | Built React-based interface with Doctor/Patient modes     |
+| No visualization                    | Introduced CURA Atlas visualization (JavaScript Gaussian) |
+
+
+---
+
+## License
+
+This project is for educational and research purposes.
+Data used is verified and publicly accessible under institutional or open medical datasets.
+
+
+
+---
+
+✅ **Next Steps for You:**
+1. Save this as `README.md` in your root folder.  
+2. Add your safe `.env.example` and `.gitignore` files.  
+3. Run:
+
+   git add .
+   git commit -m "Final README and configuration files added"
+   git push origin main --force
+
+
+4. Visit your GitHub repo — it’ll look professional and ready for submission.
+
